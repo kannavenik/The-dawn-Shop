@@ -1,0 +1,126 @@
+index.html
+style.css
+
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> The Dawn Shop</title>
+<link rel="stylesheet" herf="style.css">
+</head>
+<body>
+<header>
+
+<main>
+<section id="Items</h2>
+<ul>
+
+<li>Diamond Sword - $5<li>
+<li> Iron Armor Set -$10<li>
+<li> Nether Portal Key{costom key} -$20
+ </ul>
+</section>
+
+<section id="contact>
+<h2>Contact</h2>
+<p>Email: Dawn@myserver.com</p>
+</section>
+</main>
+
+    <footer>
+        <p>&copy; 2025 My Minecraft Server Shop</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🌟 Minecraft Server Shop 🌟</h1>
+        <p>Choose your rank and dominate the server!</p>
+    </header>
+
+    <main>
+        <section id="ranks">
+            <h2>Available Ranks</h2>
+
+            <div class="rank">
+                <h3>Miner</h3>
+                <p>💰 Price: $2</p>
+                <p>Perks: Starter kit, basic tools</p>
+                <button>Buy Now</button>
+            </div>
+
+            <div class="rank">
+                <h3>Knight</h3>
+                <p>💰 Price: $5</p>
+                <p>Perks: Extra weapons, armor, small shop discount</p>
+                <button>Buy Now</button>
+            </div>
+
+            <div class="rank">
+                <h3>Champion</h3>
+                <p>💰 Price: $10</p>
+                <p>Perks: Teleports, bigger plots, XP bonus</p>
+                <button>Buy Now</button>
+            </div>
+
+            <div class="rank">
+                <h3>Godmatter</h3>
+                <p>💰 Price: $25</p>
+                <p>Perks: All commands, exclusive items, VIP perks</p>
+                <button>Buy Now</button>
+            </div>
+
+            <div class="rank">
+                <h3>Infinity</h3>
+                <p>💰 Price: $50</p>
+                <p>Perks: Legendary cosmetics, private worlds, ultimate bragging rights</p>
+                <button>Buy Now</button>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact / Support</h2>
+            <p>Email: shop@myserver.com</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Minecraft Server Shop</p>
+    </footer>
+</body>
+</html>
+
+<!-- Load RazorPay SDK -->
+<script src="https://www.razorpay.com/sdk/js?client-id=YOUR_CLIENT_ID"></script>
+
+<!-- RazorPay button -->
+<div id="razorpay-button-container"></div>
+
+<script>
+  razorpay.Buttons({
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: {
+            value: '10.00' // Price in USD
+          }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        alert('Payment completed by ' + details.payer.name.given_name);
+      });
+    }
+  }).render('#razorpay-button-container');
+</script>
+
